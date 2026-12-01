@@ -122,14 +122,14 @@ export const App: React.FC = () => {
         radioAudio.playKnobTick();
         dispatch({
           type: 'SET_AZIMUTH',
-          value: state.tuner.azimuthDeg - (fast ? 10 : 2),
+          value: state.tuner.azimuthDeg - (fast ? 10 : 1),
         });
       } else if (key === 'e') {
         e.preventDefault();
         radioAudio.playKnobTick();
         dispatch({
           type: 'SET_AZIMUTH',
-          value: state.tuner.azimuthDeg + (fast ? 10 : 2),
+          value: state.tuner.azimuthDeg + (fast ? 10 : 1),
         });
       } else if (key === 'w') {
         e.preventDefault();
@@ -299,20 +299,27 @@ export const App: React.FC = () => {
 
             {/* Backlit Analog Moving-Coil Gauges */}
             <div className="meters-row">
-              <AnalogMeter
-                label="SIGNAL dB"
-                value={strongest?.strengthDb ?? -60}
-                min={-60}
-                max={6}
-                displayText={`${(strongest?.strengthDb ?? -60).toFixed(0)} dB`}
-                powered={state.breakers.mainPower}
-              />
+              {(() => {
+                const rawDb = Math.round(strongest?.strengthDb ?? -60);
+                const dbVal = Object.is(rawDb, -0) ? 0 : rawDb;
+                const dbText = dbVal > 0 ? `+${dbVal} dB` : `${dbVal} dB`;
+                return (
+                  <AnalogMeter
+                    label="SIGNAL dB"
+                    value={strongest?.strengthDb ?? -60}
+                    min={-60}
+                    max={6}
+                    displayText={dbText}
+                    powered={state.breakers.mainPower}
+                  />
+                );
+              })()}
               <AnalogMeter
                 label="DRIFT EMF"
                 value={state.driftEmf}
                 min={0}
                 max={100}
-                displayText={`${state.driftEmf.toFixed(0)} μT`}
+                displayText={`${Math.round(state.driftEmf)} μT`}
                 dangerAbove={62}
                 powered={state.breakers.mainPower}
               />
@@ -389,7 +396,7 @@ export const App: React.FC = () => {
                 value={state.tuner.azimuthDeg}
                 min={0}
                 max={360}
-                step={2}
+                step={1}
                 fineStep={1}
                 wrap
                 displayValue={String(state.tuner.azimuthDeg).padStart(3, '0')}

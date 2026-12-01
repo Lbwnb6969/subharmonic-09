@@ -36,7 +36,7 @@ export const AnalogMeter: React.FC<AnalogMeterProps> = ({
         <svg viewBox="0 0 120 68" className="meter-svg">
           {/* Scale arc */}
           <path
-            d="M 16 56 A 48 48 0 0 1 104 56"
+            d="M 16 54 A 48 48 0 0 1 104 54"
             fill="none"
             stroke="rgba(45, 36, 22, 0.5)"
             strokeWidth="2.2"
@@ -45,8 +45,8 @@ export const AnalogMeter: React.FC<AnalogMeterProps> = ({
           <path
             d={
               dangerBelow !== undefined
-                ? 'M 16 56 A 48 48 0 0 1 40 24'
-                : 'M 80 24 A 48 48 0 0 1 104 56'
+                ? 'M 16 54 A 48 48 0 0 1 40 22'
+                : 'M 80 22 A 48 48 0 0 1 104 54'
             }
             fill="none"
             stroke="rgba(215, 58, 48, 0.78)"
@@ -56,9 +56,9 @@ export const AnalogMeter: React.FC<AnalogMeterProps> = ({
           {Array.from({ length: 9 }).map((_, idx) => {
             const a = ((-142 + idx * 13) * Math.PI) / 180;
             const x1 = 60 + 42 * Math.cos(a);
-            const y1 = 64 + 42 * Math.sin(a);
+            const y1 = 62 + 42 * Math.sin(a);
             const x2 = 60 + 49 * Math.cos(a);
-            const y2 = 64 + 49 * Math.sin(a);
+            const y2 = 62 + 49 * Math.sin(a);
             return (
               <line
                 key={idx}
@@ -80,14 +80,14 @@ export const AnalogMeter: React.FC<AnalogMeterProps> = ({
               x1="60"
               y1="64"
               x2="60"
-              y2="16"
+              y2="14"
               stroke={isDanger ? '#d9352b' : '#1c1814'}
               strokeWidth="1.8"
               strokeLinecap="round"
             />
           </g>
-          <circle cx="60" cy="64" r="5" fill="#2c2925" />
-          <circle cx="60" cy="64" r="2.2" fill="#8b7a5e" />
+          <circle cx="60" cy="64" r="4.5" fill="#2c2925" />
+          <circle cx="60" cy="64" r="2" fill="#8b7a5e" />
         </svg>
         <span className="meter-label">{label}</span>
       </div>

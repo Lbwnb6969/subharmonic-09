@@ -110,6 +110,12 @@ export const RotaryKnob: React.FC<RotaryKnobProps> = ({
           } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
             e.preventDefault();
             commitValue(value - (e.shiftKey ? (fineStep ?? step) : step));
+          } else if (e.key === 'PageUp') {
+            e.preventDefault();
+            commitValue(value + step * 5);
+          } else if (e.key === 'PageDown') {
+            e.preventDefault();
+            commitValue(value - step * 5);
           }
         }}
         title="拖拽或滚轮调节（按住 Shift 精细微调）"

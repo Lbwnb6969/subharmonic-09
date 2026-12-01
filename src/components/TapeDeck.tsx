@@ -121,7 +121,7 @@ export const TapeDeck: React.FC<TapeDeckProps> = ({
               onSetMode('NORMAL_1X');
             }}
           >
-            ▶ 1.0x
+            ▶ 1x
           </button>
 
           <button
@@ -134,7 +134,7 @@ export const TapeDeck: React.FC<TapeDeckProps> = ({
             }}
             title="针对 2x 时间压缩信号进行半速破译"
           >
-            ▸ 0.5x 半速
+            ▸ 0.5x半速
           </button>
 
           <button
@@ -147,7 +147,7 @@ export const TapeDeck: React.FC<TapeDeckProps> = ({
             }}
             title="针对相位倒置信号进行倒放还原"
           >
-            ◂ REV 倒放
+            ◂ REV倒放
           </button>
 
           <button
