@@ -46,11 +46,23 @@
 
 ---
 
-## 三、直接复制给 GPT 的凌晨续写提示词
+## 三、直接复制给云端 GPT 的凌晨续写提示词
 
 ```markdown
-你现在接手原创网页游戏项目《余波九号站 · SUB-HARMONIC 09》（当前目录即为 Git 仓库根目录）。
+你现在接手原创网页游戏项目《余波九号站 · SUB-HARMONIC 09》。
+Git 仓库地址：https://github.com/Lbwnb6969/subharmonic-09.git
+默认分支：`main`
+
 你的核心目标是延续并深化这款游戏的唯一灵魂——**极致代入感（100% 叙事内实体仪器界面 + 自洽原创的“漂移层时频物理法则” + 有后果重量的因果抉择）**。
+
+### 第零步：配置云端开发环境并验证基线（务必先完成）
+请先在云端容器中配置并核验运行环境（要求 Node.js >= 20、npm >= 10）：
+- 若云端环境尚未挂载本仓库，先执行：
+  `git clone https://github.com/Lbwnb6969/subharmonic-09.git && cd subharmonic-09`
+- 若云端平台已自动挂载仓库，执行 `git pull origin main` 确保最新。
+- 安装依赖并校验基线：
+  `node -v && npm -v && (npm ci || npm install) && npm run test && npm run typecheck && npm run build`
+确认基线 9/9 Vitest 测试通过、`tsc --noEmit` 零报错、`vite build` 打包成功后再开始修改代码。
 
 ### 第一步：先阅读项目上下文（禁止直接瞎改）
 请先完整阅读以下文件再动手：
@@ -70,15 +82,16 @@
    - 每个新班次的先兆预波（102–108 kHz）都必须支持通过 `causalFlags` + `variants` 在发报后被实时改写！
 3. **验证门禁（每个 Milestone 必须全绿）**：
    - 新增或更新 `src/__tests__/` 中的 Vitest 单元测试，覆盖新法则与新班次的好/坏结局路径。
-   - 运行 `npm.cmd run test`、`npm.cmd run typecheck`、`npm.cmd run build`（若在 Linux/macOS 环境则用 `npm`），确保 0 报错、0 警告。
-   - 如有浏览器工具，启动本地 dev server 对新界面与新班次截图自查排版、文字溢出与控制台报错。
-4. **Git 备份纪律**：
+   - 运行 `npm run test`、`npm run typecheck`、`npm run build`，确保 0 报错、0 警告。
+   - 若云端环境具备浏览器/Playwright，可启动 `npm run dev` 对新班次和结局界面做一次无报错与布局自查。
+4. **Git 备份与推送纪律**：
    - 在任何大重构前先确认工作区干净；
-   - 每完成并验证通过一个 Milestone，立即执行 `git add`（注意不提交 `dist/` 或临时文件）并做一个语义清晰的 `git commit`；若已配置远端仓库则 `git push`。
+   - 每完成并验证通过一个 Milestone，立即执行 `git add`（注意不提交 `dist/`、`node_modules/` 或临时文件）并做一个语义清晰的 `git commit`；
+   - 若云端环境支持推送或提 PR，请推送到远端（或在独立分支如 `feat/overnight-shifts-3-5` 提交并创建 PR）。
 
 ### 第三步：完成标准与最终汇报
 当你完成所有可落地的 Milestone（至少高质量完成 Milestone 1–4，力争完成 Milestone 5）且全部测试与生产构建通过后，请给我一份简洁清晰的验收报告，列出：
 1. 本次凌晨新增的班次、新世界法则、多结局与视听打磨点；
-2. 所有 Git Commit 记录与测试/构建验证结果；
+2. 所有 Git Commit 记录（及分支/PR 链接）与测试/构建验证结果；
 3. 下一轮可继续打磨的建议。
 ```
