@@ -119,7 +119,7 @@ export function evaluateSignalReception(
   const isLocked = !gainCapped && clarity >= 0.78 && absFreq <= 0.35 && azDelta <= 18;
 
   return {
-    signal: dual && isLocked ? { ...signal, encoding: 'CLEAN' } : signal,
+    signal: dual && isLocked ? { ...signal, encoding: 'CLEAN', waveformProfile: 'PHASE_REFERENCE' } : signal,
     freqScore,
     azimuthScore,
     filterScore,

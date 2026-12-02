@@ -51,7 +51,7 @@ export const VALLEY_LANDMARKS: ValleyLandmark[] = [
   },
   {
     id: 'c2-ford',
-    sectorId: 'C-4',
+    sectorId: 'C-2',
     nameZh: 'C-2 旧木厂浅滩',
     nameEn: 'TIMBER MILL FORD',
     azimuthDeg: 118,

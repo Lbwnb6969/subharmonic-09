@@ -25,5 +25,5 @@ export function finding(shiftId: string, flag: string, tier: ShiftResolution['ti
   summary: string, futureRewriteHint: string, emfDelta: number): ShiftResolution {
   return { shiftId, tier, title, summary, futureRewriteHint, emfDelta, causalFlagsToAdd: [flag],
     allowsAdvance: shiftId !== 'shift5', flare: { id: shiftId + '_flare', xNorm: .24, yNorm: .59,
-      color: tier === 'PERFECT' ? 'green' : tier === 'PARTIAL' ? 'amber' : 'red', label: title } };
+      color: tier === 'PERFECT' ? 'green' : tier === 'PARTIAL' ? 'amber' : 'red', label: shiftId === 'shift5' ? '总机回执' : title } };
 }

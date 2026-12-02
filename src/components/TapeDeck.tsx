@@ -31,6 +31,10 @@ export const TapeDeck: React.FC<TapeDeckProps> = ({
     ? formatTapePlaybackText(activeTape.rawTranscript, activeTape.encoding, tapeMode)
     : null;
 
+  const earlier = activeTape?.isRewrittenAtCapture
+    ? tapes.find(t => t.signalId === activeTape.signalId && !t.isRewrittenAtCapture)
+    : undefined;
+
   const isSpinning = powered && Boolean(activeTape) && tapeMode !== 'STOPPED';
   const reelAngle = tapePosition * 1440;
 
@@ -194,6 +198,10 @@ export const TapeDeck: React.FC<TapeDeckProps> = ({
         </div>
       )}
 
+      {earlier?.decoded && <details className="carbon-copy">
+        <summary>并排校听 · 原带抄本 {earlier.id}</summary>
+        <p>{earlier.rawTranscript}</p>
+      </details>}
       {/* Decoded Tape Transcript Output */}
       {activeTape && playback && (
         <div className={`tape-readout ${playback.decoded ? 'decoded' : 'garbled'}`}>

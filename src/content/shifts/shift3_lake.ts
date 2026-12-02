@@ -14,7 +14,7 @@ export const SHIFT_3: ShiftDefinition = {
       '检修簿：滤波鼓零点 0.40。冰下副瓣向右偏；偏移量由浮标逐夜测得。',{encoding:'REVERSED'}),
     channel('lake-buoy','无人浮标 03',97.2,216,.5,'D-2','01:36 · 自动拍发',
       '浮标报码 02 04。校表单换算：正二十四格，每格 0.01。水深三百米。',{
-        waveformProfile:'MORSE_BEACON', acousticSignatureNote:'继电器等距落键；无人应答。',
+        waveformProfile:'MORSE_BEACON', morseHint:'101011101110111000101010101110000000', acousticSignatureNote:'继电器等距落键；无人应答。',
         variants:[{requiresFlags:['shift2_saved_real'],rawTranscript:'林岚压住浮标电键：我量过两遍，向右二十四格，每格 0.01。那根测深线还在往下走。',rewrittenTag:'西棚人工复测'}]}),
     channel('lake-pair','水听器甲乙线',99.6,216,.64,'D-2','01:39 · 双载波',
       '乙线清晰。把本段录作反相样带。岸台校验词「铅坠」。维持反相，冰底就会松开测深线。',

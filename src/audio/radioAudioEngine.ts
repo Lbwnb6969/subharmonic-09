@@ -176,6 +176,17 @@ class RadioAudioEngine {
           now,
           0.05,
         );
+      } else if (snapshot.strongest?.signal.encoding === 'DUAL_HARMONIC' ||
+                 snapshot.strongest?.signal.waveformProfile === 'PHASE_REFERENCE') {
+        this.carrierOsc.frequency.setTargetAtTime(260, now, .025);
+        const beating = snapshot.strongest.signal.encoding === 'DUAL_HARMONIC' ? 1 + .75 * Math.cos(now * 14) : 1;
+        this.carrierGain.gain.setTargetAtTime(.055 * beating * snapshot.clarity, now, .025);
+      } else if (snapshot.strongest?.isLocked && snapshot.strongest.signal.morseHint) {
+        // Each cell lasts one Morse unit; silence separates marks, digits and repeats.
+        const pattern = snapshot.strongest.signal.morseHint;
+        const mark = pattern[Math.floor(now / .12) % pattern.length] === '1';
+        this.carrierOsc.frequency.setTargetAtTime(540, now, .015);
+        this.carrierGain.gain.setTargetAtTime(mark ? .085 : .001, now, .012);
       } else if (snapshot.nearestCarrierStrength > 0.08) {
         const absOff = Math.abs(snapshot.nearestCarrierOffsetKHz);
         // Classic shortwave heterodyne pitch: high when slightly off, descends cleanly as you zero in

@@ -291,7 +291,7 @@ export const AlpineViewport: React.FC<AlpineViewportProps> = ({
       ctx.stroke();
 
       // Mast aviation beacon (blinks crimson normally, surges bright amber during TX!)
-      const txActive = now - st.lastTransmitAt < 1800;
+      const txActive = st.lastTransmitAt > 0 && now - st.lastTransmitAt < 1800;
       const blinkOn = txActive ? Math.sin(t * 28) > -0.2 : Math.sin(t * 2.4) > 0.35;
       if (blinkOn) {
         const bColor = txActive ? '255, 190, 75' : '236, 76, 66';
@@ -372,7 +372,7 @@ export const AlpineViewport: React.FC<AlpineViewportProps> = ({
   return (
     <div className="instrument-panel viewport-panel">
       <div className="panel-header">
-        <span className="panel-code">VIEWPORT · 北向观测窗</span>
+        <span className="panel-code">VIEWPORT · {shiftIndex === 2 ? '西南冰湖反光镜' : '北向观测窗'}</span>
         <span className="panel-meta">
           室外 {ambientTempC}°C · 舱内 {cabinTempC.toFixed(1)}°C
           {frostLevel > 0.45 && <strong className="frost-alert"> · 结霜</strong>}

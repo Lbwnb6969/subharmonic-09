@@ -193,7 +193,7 @@ export function createGameReducer(shifts: ShiftDefinition[]) {
           acousticSignatureNote: sig.acousticSignatureNote,
           isRewrittenAtCapture: sig.isRewritten,
           capturedAtClock: clockStr,
-          decoded: sig.encoding === 'CLEAN',
+          decoded: sig.encoding === 'CLEAN' || Boolean(state.tapes[existingIdx]?.decoded),
         };
 
         const nextTapes =
@@ -378,6 +378,8 @@ export function createGameReducer(shifts: ShiftDefinition[]) {
         const entry = {
           ...previous,
           currentShiftIndex: nextIndex,
+          activeFlares: [],
+          lastTransmitAt: 0,
           clockMinutes: parseClockToMinutes(nextShift.startClock),
           shiftResolution: null,
           breachActive: false,

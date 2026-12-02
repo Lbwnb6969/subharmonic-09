@@ -7,6 +7,7 @@ export type TapePlaybackMode = 'STOPPED' | 'NORMAL_1X' | 'HALF_05X' | 'REVERSE';
 export type WaveformProfile =
   | 'ORGANIC_VOICE'
   | 'MORSE_BEACON'
+  | 'PHASE_REFERENCE'
   | 'TIME_ECHO'
   | 'MIMIC_DEAD_SINE';
 

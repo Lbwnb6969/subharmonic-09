@@ -14,3 +14,18 @@ it('round trips pins, relay records and their causal state', () => {
 it.each([null, 'torn tape', sealFrame(state).replace('unlock-outer-gate', 'torn')])('rejects an unreadable reel', raw => {
   expect(readFrame(raw, 2)).toBeNull();
 });
+
+it('rewinds without importing later witnesses and keeps sealed reports', () => {
+  let s = reduce(createInitialGameState(SHIFTS), {type:'TOGGLE_BREAKER',breaker:'mainPower'});
+  s = reduce(s,{type:'TRANSMIT_RELAY',nowMs:1});
+  s = reduce(s,{type:'ADVANCE_SHIFT'});
+  const entered = s;
+  s = reduce(s,{type:'TOGGLE_MAP_PIN',sectorId:'D-2'});
+  s = reduce(s,{type:'TRANSMIT_RELAY',nowMs:2});
+  const back = reduce(s,{type:'REWIND',index:1});
+  expect(back.causalFlags).toEqual(entered.causalFlags);
+  expect(back.pinnedSectors).toEqual([]);
+  expect(back.history).toHaveLength(2);
+  expect(reduce(back,{type:'REWIND',index:4})).toBe(back);
+  expect(reduce(back,{type:'RESET_GAME'})).toEqual(createInitialGameState(SHIFTS));
+});

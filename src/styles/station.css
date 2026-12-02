@@ -1693,7 +1693,8 @@ body,
   @keyframes tube-start { from {transform:scaleY(.015);filter:brightness(2.2) sepia(1)} to {transform:scaleY(1);filter:none} }
 }
 
-.archive-sheet, .carbon-copy { color:#332b22; background:repeating-linear-gradient(0deg,#d6c7a8 0px,#e1d4b8 2px,#dfd2b6 4px); padding:15px; font-family:'Courier New',monospace; border:1px solid #a8997b; box-shadow:inset 5px 0 #b3a081; }
+.resolution-card.archive-sheet, .archive-sheet, .carbon-copy { color:#332b22; background:repeating-linear-gradient(0deg,#d6c7a8 0px,#e1d4b8 2px,#dfd2b6 4px); padding:15px; font-family:'Courier New',monospace; border:1px solid #a8997b; box-shadow:inset 5px 0 #b3a081; }
+.resolution-card.archive-sheet .res-badge {color:#72402f;letter-spacing:.15em}
 .archive-sheet .res-title,.archive-sheet .res-badge,.archive-sheet .res-summary,.archive-sheet .res-hint {color:#403527}
 .archive-sheet p {white-space:pre-line;line-height:1.6}
 .archive-sheet details {margin-top:10px;border-top:1px dotted #8d7c61;padding-top:7px}

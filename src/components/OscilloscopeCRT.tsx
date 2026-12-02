@@ -174,6 +174,8 @@ export const OscilloscopeCRT: React.FC<OscilloscopeCRTProps> = ({
             if (profile === 'MORSE_BEACON') {
               const pulse = Math.sin(t * 7 + u * 6) > 0.25 ? 1 : 0.08;
               sigWave = Math.sin(u * Math.PI * 28 - t * 18) * 32 * pulse * clarity;
+            } else if (profile === 'PHASE_REFERENCE') {
+              sigWave = Math.sin(u * Math.PI * 12 - t * 6.5) * 26 * clarity;
             } else if (profile === 'TIME_ECHO') {
               // Shimmering dual-harmonic ghost wave
               sigWave =

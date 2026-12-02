@@ -154,10 +154,10 @@ export const RelayTransmitter: React.FC<RelayTransmitterProps> = ({
           </button>
         </div>
       ) : (
-        <div className={`resolution-card ${shift.id === 'shift5' ? 'archive-sheet' : ''} tier-${resolution.tier.toLowerCase()}`}>
+        <div className={`resolution-card ${shift.index >= 2 ? 'archive-sheet' : ''} tier-${resolution.tier.toLowerCase()}`}>
           {shift.id === 'shift5' && <header className="file-letterhead">冷杉谷事故调查最终报告<br/><small>档号 K-09 / 1983 · 签发正本</small></header>}
           <div className="res-badge">
-            {resolution.tier === 'PERFECT'
+            {shift.index >= 2 ? (shift.id === 'shift5' ? '调查组值班室 · 结案存查' : '九号站 · 中继收报回执') : resolution.tier === 'PERFECT'
               ? '★ 因果改写完成'
               : resolution.tier === 'PARTIAL'
                 ? '◆ 局部因果偏移'
@@ -171,7 +171,7 @@ export const RelayTransmitter: React.FC<RelayTransmitterProps> = ({
 
           <div className="res-actions">
             <button type="button" className="res-btn secondary" onClick={onRetryShift}>
-              ↺ 回溯本班时间线
+              ↺ 黑匣子回卷 · 本班卷首
             </button>
             {resolution.allowsAdvance && hasNextShift && (
               <button type="button" className="res-btn primary" onClick={onAdvanceShift}>

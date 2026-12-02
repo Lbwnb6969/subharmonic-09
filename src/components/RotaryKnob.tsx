@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { radioAudio } from '../audio/radioAudioEngine';
 
 interface RotaryKnobProps {
@@ -71,14 +71,21 @@ export const RotaryKnob: React.FC<RotaryKnobProps> = ({
     dragRef.current = null;
   };
 
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (disabled) return;
-    e.preventDefault();
-    radioAudio.ensureStarted();
-    const dir = e.deltaY < 0 ? 1 : -1;
-    const delta = e.shiftKey ? (fineStep ?? step) : step;
-    commitValue(value + dir * delta);
-  };
+  const wheelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const dial = wheelRef.current;
+    if (!dial) return;
+    const handleWheel = (e: WheelEvent) => {
+      if (disabled) return;
+      e.preventDefault();
+      radioAudio.ensureStarted();
+      const dir = e.deltaY < 0 ? 1 : -1;
+      const delta = e.shiftKey ? (fineStep ?? step) : step;
+      commitValue(value + dir * delta);
+    };
+    dial.addEventListener('wheel', handleWheel, { passive: false });
+    return () => dial.removeEventListener('wheel', handleWheel);
+  }, [commitValue, disabled, fineStep, step, value]);
 
   const ratio = (value - min) / (max - min || 1);
   const angleDeg = wrap ? ratio * 360 : -135 + ratio * 270;
@@ -95,7 +102,8 @@ export const RotaryKnob: React.FC<RotaryKnobProps> = ({
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        onWheel={handleWheel}
+        ref={wheelRef}
+        onLostPointerCapture={handlePointerUp}
         role="slider"
         tabIndex={disabled ? -1 : 0}
         aria-label={label}

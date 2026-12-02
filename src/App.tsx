@@ -107,6 +107,8 @@ export const App: React.FC = () => {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (
+        e.defaultPrevented ||
+        e.target instanceof HTMLSelectElement ||
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||
         e.target instanceof HTMLButtonElement
@@ -481,8 +483,8 @@ export const App: React.FC = () => {
               </span>
             </div>
             <div className="log-scroll">
-              {state.logs.map((entry) => (
-                <div key={entry.id} className={`log-line tone-${entry.tone}`}>
+              {state.logs.map((entry, index) => (
+                <div key={entry.id + index} className={`log-line tone-${entry.tone}`}>
                   <span className="log-clock">[{entry.clock}]</span>
                   <span className="log-text">{entry.text}</span>
                 </div>
