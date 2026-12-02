@@ -287,6 +287,11 @@ export const App: React.FC = () => {
             onTogglePin={(sectorId) => dispatch({ type: 'TOGGLE_MAP_PIN', sectorId })}
           />
 
+          {state.history.some(record => record.shiftId === 'shift5') && <details className="archive-sheet">
+            <summary>事故调查卷宗 · 留存副本</summary>
+            {state.history.filter(record => record.shiftId === 'shift5').map((record,i) =>
+              <details key={i}><summary>第 {i+1} 号 · {record.title}</summary><p>{record.summary}</p></details>)}
+          </details>}
           {/* Compact Pinned Desk Shift Memo */}
           <div className="instrument-panel memo-card">
             <div className="panel-header">

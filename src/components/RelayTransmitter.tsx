@@ -154,7 +154,8 @@ export const RelayTransmitter: React.FC<RelayTransmitterProps> = ({
           </button>
         </div>
       ) : (
-        <div className={`resolution-card tier-${resolution.tier.toLowerCase()}`}>
+        <div className={`resolution-card ${shift.id === 'shift5' ? 'archive-sheet' : ''} tier-${resolution.tier.toLowerCase()}`}>
+          {shift.id === 'shift5' && <header className="file-letterhead">冷杉谷事故调查最终报告<br/><small>档号 K-09 / 1983 · 签发正本</small></header>}
           <div className="res-badge">
             {resolution.tier === 'PERFECT'
               ? '★ 因果改写完成'
@@ -179,7 +180,7 @@ export const RelayTransmitter: React.FC<RelayTransmitterProps> = ({
             )}
             {resolution.allowsAdvance && !hasNextShift && (
               <span className="slice-complete-tag">
-                垂直切片双班次已通关 · 随时可继续扫频查验改写后的未来电文！
+                本班电传已归卷。接收机继续值守。
               </span>
             )}
           </div>
