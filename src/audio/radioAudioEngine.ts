@@ -164,7 +164,8 @@ class RadioAudioEngine {
     const staticVol = isMimic
       ? Math.max(0.002, (1 - snapshot.clarity) * 0.14)
       : Math.max(0.018, (1 - snapshot.clarity * 0.78) * 0.15);
-    this.staticGain?.gain.setTargetAtTime(staticVol, now, 0.06);
+    const crackle = snapshot.driftEmf > 70 && Math.sin(now * 7.31) > 0.975 ? 0.085 : 0;
+    this.staticGain?.gain.setTargetAtTime(staticVol + crackle, now, 0.06);
 
     // Carrier tone: either heterodyne tuning whistle or locked 142Hz dead sine / beacon
     if (this.carrierOsc && this.carrierGain) {
@@ -202,8 +203,11 @@ class RadioAudioEngine {
         snapshot.band === 'PRESENT'
           ? 0.006
           : 0.018 + snapshot.clarity * 0.028;
-      this.subOsc.frequency.setTargetAtTime(subFreq, now, 0.08);
-      this.subGain.gain.setTargetAtTime(subVol, now, 0.08);
+      this.subOsc.frequency.setTargetAtTime(
+        snapshot.tapeMode === 'HALF_05X' ? 54 + 2 * Math.sin(now * 4) :
+        snapshot.tapeMode === 'REVERSE' ? 110 + 34 * (now % 0.7) : subFreq, now, 0.08);
+      this.subGain.gain.setTargetAtTime(
+        snapshot.tapeMode === 'HALF_05X' || snapshot.tapeMode === 'REVERSE' ? 0.05 : subVol, now, 0.08);
     }
   }
 

@@ -158,7 +158,12 @@ export interface LogEntry {
   text: string;
 }
 
-export interface GameState {
+export interface GameState extends ShiftFrame {
+  checkpoints: Record<number, ShiftFrame>;
+  history: ShiftResolution[];
+}
+
+export interface ShiftFrame {
   currentShiftIndex: number;
   clockMinutes: number; // minutes since 00:00 (can wrap past 1440)
   breakers: BreakerState;
@@ -201,6 +206,7 @@ export type GameAction =
   | { type: 'TICK_SIMULATION'; dtSeconds: number }
   | { type: 'ADVANCE_SHIFT' }
   | { type: 'RETRY_SHIFT' }
+  | { type: 'REWIND'; index: number }
   | { type: 'RESET_GAME' }
   | { type: 'SET_MANUAL_OPEN'; open: boolean }
   | { type: 'CLEAR_POWER_WARNING' };

@@ -33,6 +33,8 @@ export function createInitialGameState(shifts: ShiftDefinition[], shiftIndex = 0
     : { mainPower: false, deskLamp: false, cabinHeater: false, highGainAmp: false };
 
   return {
+    checkpoints: {},
+    history: [],
     currentShiftIndex: shiftIndex,
     clockMinutes: startMinutes,
     breakers,
@@ -272,7 +274,7 @@ export function createGameReducer(shifts: ShiftDefinition[]) {
         return { ...state, selectedCipherId: action.cipherId };
 
       case 'TRANSMIT_RELAY': {
-        if (!state.breakers.mainPower) return state;
+        if (state.shiftResolution || !state.breakers.mainPower) return state;
         const resolution = shift.evaluateRelay(
           {
             frequencyKHz: state.tuner.frequencyKHz,
@@ -299,6 +301,7 @@ export function createGameReducer(shifts: ShiftDefinition[]) {
           ...state,
           causalFlags: nextFlags,
           shiftResolution: resolution,
+          history: [...state.history, resolution],
           activeFlares: nextFlares,
           driftEmf: clamp(state.driftEmf + resolution.emfDelta, 0, 100),
           lastTransmitAt: action.nowMs,
@@ -368,10 +371,11 @@ export function createGameReducer(shifts: ShiftDefinition[]) {
 
       case 'ADVANCE_SHIFT': {
         const nextIndex = state.currentShiftIndex + 1;
-        if (nextIndex >= shifts.length) return state;
+        if (!state.shiftResolution?.allowsAdvance || nextIndex >= shifts.length) return state;
         const nextShift = shifts[nextIndex];
-        return {
-          ...state,
+        const { checkpoints, history, ...previous } = state;
+        const entry = {
+          ...previous,
           currentShiftIndex: nextIndex,
           clockMinutes: parseClockToMinutes(nextShift.startClock),
           shiftResolution: null,
@@ -389,33 +393,18 @@ export function createGameReducer(shifts: ShiftDefinition[]) {
             ...state.logs,
           ].slice(0, 24),
         };
+        return { ...entry, history, checkpoints: { ...checkpoints, [nextIndex]: entry } };
       }
 
-      case 'RETRY_SHIFT': {
-        const currentShift = shifts[state.currentShiftIndex] ?? shifts[0];
-        // Strip causal flags that belong to this shift so player can cleanly replay it
-        const shiftFlagPrefix = `${currentShift.id}_`;
-        const keptFlags = state.causalFlags.filter((f) => !f.startsWith(shiftFlagPrefix));
-        return {
-          ...state,
-          clockMinutes: parseClockToMinutes(currentShift.startClock),
-          causalFlags: keptFlags,
-          shiftResolution: null,
-          breachActive: false,
-          driftEmf: currentShift.initialEmf,
-          cabinTempC: 15.5,
-          frostLevel: 0.15,
-          activeFlares: state.activeFlares.filter((f) => !f.id.startsWith(shiftFlagPrefix)),
-          logs: [
-            makeLog(
-              currentShift.startClock,
-              'info',
-              `已回溯至 ${currentShift.code} 起始节点，重新校准时间线。`,
-              `retry-${state.logs.length}`,
-            ),
-            ...state.logs,
-          ].slice(0, 24),
-        };
+      case 'RETRY_SHIFT':
+      case 'REWIND': {
+        const index = action.type === 'REWIND' ? action.index : state.currentShiftIndex;
+        if (index !== 0 && !state.checkpoints[index] && index !== state.currentShiftIndex) return state;
+        const entry = state.checkpoints[index] ?? createInitialGameState(shifts, index);
+        const checkpoints = Object.fromEntries(
+          Object.entries(state.checkpoints).filter(([key]) => Number(key) <= index),
+        );
+        return { ...entry, checkpoints, history: state.history };
       }
 
       case 'RESET_GAME':

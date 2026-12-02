@@ -1685,3 +1685,10 @@ body,
     align-items: flex-start;
   }
 }
+
+.recorder-plate { display:grid; gap:3px; padding:4px 8px; border:1px solid #514938; color:#c6b28e; background:#211f19; font:10px monospace; }
+.recorder-plate select { font:inherit; color:#e0cfaf; background:#302c24; }
+@media (prefers-reduced-motion:no-preference) {
+  .station-shell:not(.cold-standby) .crt-canvas { animation:tube-start .8s ease-out; }
+  @keyframes tube-start { from {transform:scaleY(.015);filter:brightness(2.2) sepia(1)} to {transform:scaleY(1);filter:none} }
+}

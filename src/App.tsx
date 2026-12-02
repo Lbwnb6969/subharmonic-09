@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useReducer, useState } from 'react';
+import React, { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { radioAudio } from './audio/radioAudioEngine';
 import { AlpineViewport } from './components/AlpineViewport';
 import { AnalogMeter } from './components/AnalogMeter';
@@ -20,12 +20,35 @@ import {
 } from './engine/signalPhysics';
 import { formatStationClock } from './engine/stationSimulation';
 
+import { readFrame, sealFrame } from './engine/blackBox';
+
+const reelKey = 'K09.blackbox.1';
+function loadReel() {
+  try {
+    return readFrame(localStorage.getItem(reelKey), SHIFTS.length) ?? createInitialGameState(SHIFTS);
+  } catch {
+    return createInitialGameState(SHIFTS);
+  }
+}
+
 export const App: React.FC = () => {
   const reducer = useMemo(() => createGameReducer(SHIFTS), []);
-  const [state, dispatch] = useReducer(reducer, undefined, () =>
-    createInitialGameState(SHIFTS, 0),
-  );
+  const [state, dispatch] = useReducer(reducer, undefined, loadReel);
   const [muted, setMuted] = useState(false);
+
+  const latest = useRef(state);
+  latest.current = state;
+  const [writeFault, setWriteFault] = useState(false);
+  useEffect(() => {
+    function save() {
+      try { localStorage.setItem(reelKey, sealFrame(latest.current)); setWriteFault(false); }
+      catch { setWriteFault(true); }
+    }
+    save();
+    const timer = window.setInterval(save, 5000);
+    window.addEventListener('pagehide', save);
+    return () => { window.clearInterval(timer); window.removeEventListener('pagehide', save); };
+  }, [state.history, state.tapes, state.pinnedSectors, state.currentShiftIndex]);
 
   const shift = SHIFTS[state.currentShiftIndex] ?? SHIFTS[0];
   const currentBand = getBandForFrequency(state.tuner.frequencyKHz);
@@ -203,6 +226,17 @@ export const App: React.FC = () => {
         </div>
 
         <div className="topbar-instruments">
+          <label className="recorder-plate">BX-09 · {writeFault ? '写头故障' : '黑匣子'}
+            <select aria-label="黑匣子卷轴" value="" onChange={e => {
+              if (e.target.value === 'blank') dispatch({ type: 'RESET_GAME' });
+              else dispatch({ type: 'REWIND', index: Number(e.target.value) });
+            }}>
+              <option value="">调卷 / 已封存 {state.history.length} 件</option>
+              {SHIFTS.slice(0, state.currentShiftIndex + 1).map(s =>
+                <option key={s.id} value={s.index}>回卷 · {s.code}</option>)}
+              <option value="blank">换空白卷 · 清除全部档案</option>
+            </select>
+          </label>
           <div className="nixie-clock" title="哨所值班时钟">
             <span className="nixie-label">LOCAL</span>
             <span className="nixie-digits">{clockDisplay}</span>
