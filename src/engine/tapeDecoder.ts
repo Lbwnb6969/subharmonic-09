@@ -6,6 +6,7 @@ export function isPlaybackDecodingEncoding(
 ): boolean {
   if (mode === 'STOPPED') return false;
   switch (encoding) {
+    case 'DUAL_HARMONIC': return false;
     case 'CLEAN':
       return mode === 'NORMAL_1X';
     case 'COMPRESSED_2X':
@@ -21,6 +22,8 @@ export function getEncodingBadge(encoding: SignalEncoding): {
   isDistorted: boolean;
 } {
   switch (encoding) {
+    case 'DUAL_HARMONIC':
+      return { label: '双载波拍频', instruction: '核对岸台零点与浮标偏移，收窄滤波。', isDistorted: true };
     case 'CLEAN':
       return {
         label: '标准实频',
@@ -73,6 +76,7 @@ function stretchTextVisual(input: string): string {
  */
 export function formatLiveMonitorText(rawTranscript: string, encoding: SignalEncoding): string {
   switch (encoding) {
+    case 'DUAL_HARMONIC': return '主副载波互拍 ▒—▒—▒ · 相位未分离';
     case 'CLEAN':
       return rawTranscript;
     case 'COMPRESSED_2X':

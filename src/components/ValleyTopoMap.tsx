@@ -8,6 +8,7 @@ import {
 interface ValleyTopoMapProps {
   azimuthDeg: number;
   powered: boolean;
+  lakePulse: boolean;
   pinnedSectors: string[];
   onTogglePin: (sectorId: string) => void;
   onQuickAimAzimuth?: (deg: number) => void;
@@ -16,6 +17,7 @@ interface ValleyTopoMapProps {
 export const ValleyTopoMap: React.FC<ValleyTopoMapProps> = ({
   azimuthDeg,
   powered,
+  lakePulse,
   pinnedSectors,
   onTogglePin,
 }) => {
@@ -68,6 +70,10 @@ export const ValleyTopoMap: React.FC<ValleyTopoMapProps> = ({
             d="M 18 76 Q 28 67 40 76 Q 36 88 22 86 Z"
             className="topo-lake"
           />
+          {lakePulse && <circle cx="29.4" cy="78.3" r="4" fill="none" stroke="#77bacc" strokeWidth=".55">
+            <animate attributeName="r" values="3;8" dur="3.14s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values=".8;0" dur="3.14s" repeatCount="indefinite" />
+          </circle>}
           {/* River canyon cutting from NE to SW */}
           <path
             d="M 86 18 Q 72 34 76 58 Q 60 72 34 79"

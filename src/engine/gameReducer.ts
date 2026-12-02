@@ -283,6 +283,7 @@ export function createGameReducer(shifts: ShiftDefinition[]) {
             cipherId: state.selectedCipherId,
           },
           state.causalFlags,
+          state,
         );
 
         const nextFlags = Array.from(

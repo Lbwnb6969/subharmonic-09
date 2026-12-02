@@ -280,7 +280,7 @@ export const App: React.FC = () => {
             shiftIndex={state.currentShiftIndex}
           />
 
-          <ValleyTopoMap
+          <ValleyTopoMap lakePulse={shift.id === 'shift3'}
             azimuthDeg={state.tuner.azimuthDeg}
             powered={state.breakers.mainPower}
             pinnedSectors={state.pinnedSectors}

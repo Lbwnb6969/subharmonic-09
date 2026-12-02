@@ -305,6 +305,13 @@ export const AlpineViewport: React.FC<AlpineViewportProps> = ({
         ctx.fill();
       }
 
+      if (st.shiftIndex === 2) {
+        const glow = ctx.createRadialGradient(W * .22, H * .62, 0, W * .22, H * .62, W * .10);
+        glow.addColorStop(0, 'rgba(118,200,216,' + (.12 + .10 * Math.cos(t * 2)) + ')');
+        glow.addColorStop(1, 'rgba(118,200,216,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+      }
       // 7. Parallax blowing snowstorm
       const stormMult = st.shiftIndex > 0 ? 1.55 : 1.0;
       ctx.fillStyle = '#dcecf7';

@@ -111,12 +111,15 @@ export function evaluateSignalReception(
     clarity = Math.min(clarity * 0.45, 0.34);
   }
 
+  const dual = signal.encoding === 'DUAL_HARMONIC';
+  const separated = Math.round(filterDelta * 100) <= 1;
+  if (dual && !separated) clarity = Math.min(clarity, 0.58);
   clarity = clamp(clarity, 0, 1);
   const strengthDb = -60 + clarity * 64;
   const isLocked = !gainCapped && clarity >= 0.78 && absFreq <= 0.35 && azDelta <= 18;
 
   return {
-    signal,
+    signal: dual && isLocked ? { ...signal, encoding: 'CLEAN' } : signal,
     freqScore,
     azimuthScore,
     filterScore,

@@ -1,6 +1,6 @@
 export type TemporalBand = 'PAST' | 'PRESENT' | 'PRE_ECHO';
 
-export type SignalEncoding = 'CLEAN' | 'COMPRESSED_2X' | 'REVERSED';
+export type SignalEncoding = 'CLEAN' | 'COMPRESSED_2X' | 'REVERSED' | 'DUAL_HARMONIC';
 
 export type TapePlaybackMode = 'STOPPED' | 'NORMAL_1X' | 'HALF_05X' | 'REVERSE';
 
@@ -148,7 +148,7 @@ export interface ShiftDefinition {
   signals: SignalDefinition[];
   relayDirectives: RelayOption[];
   relayCiphers: RelayOption[];
-  evaluateRelay: (submission: RelaySubmission, causalFlags: string[]) => ShiftResolution;
+  evaluateRelay: (submission: RelaySubmission, causalFlags: string[], frame: ShiftFrame) => ShiftResolution;
 }
 
 export interface LogEntry {
