@@ -4,4 +4,6 @@ import { SHIFT_2_MIDNIGHT } from './shift2_midnight';
 
 import { SHIFT_3 } from './shift3_lake';
 
-export const SHIFTS: ShiftDefinition[] = [SHIFT_1_BOREALIS, SHIFT_2_MIDNIGHT, SHIFT_3];
+import { SHIFT_4 } from './shift4_loop';
+
+export const SHIFTS: ShiftDefinition[] = [SHIFT_1_BOREALIS, SHIFT_2_MIDNIGHT, SHIFT_3, SHIFT_4];

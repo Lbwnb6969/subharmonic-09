@@ -299,6 +299,9 @@ export const App: React.FC = () => {
                 展开全卷 →
               </button>
             </div>
+            {shift.id === 'shift4' && strongest?.isLocked && strongest.signal.id === 'loop-gate' && (
+              <p className="carbon-copy">外闸送来的复写联 · {state.checkpoints[3]?.logs.find(l => l.text.startsWith('[中继发报'))?.text ?? '落款：九号站值班员'}</p>
+            )}
             <ul className="desk-memo-list">
               {shift.memoNotes.map((note, idx) => (
                 <li key={idx}>{note}</li>
